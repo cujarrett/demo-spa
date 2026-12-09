@@ -1,3 +1,3 @@
-FROM ghcr.io/cujarrett/base-nginx:1.31-alpine@sha256:7a098de13059faf7a0d62511ddc7ff0444f6aab29986ec90f84230a6c46d157e
+FROM ghcr.io/cujarrett/base-nginx:1.31-alpine@sha256:d8be28643b987317bcb9fca4526dd5cd48a4d11db991f88a6c4b6f52873c0837
 COPY index.html /usr/share/nginx/html/index.html
 EXPOSE 80
