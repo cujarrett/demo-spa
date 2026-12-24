@@ -151,7 +151,9 @@
     const rawOverride = new URLSearchParams(window.location.search).get('api')
     // http(s) only. The value is also used as a link's href, so javascript: would run on click.
     const apiOverride = /^https?:\/\//i.test(rawOverride ?? '') ? rawOverride : null
-    const apiURL = localPreview && apiOverride ? apiOverride : `https://${apiBase}/`
+    const apiAddress = localPreview && apiOverride ? apiOverride : `https://${apiBase}/`
+    // The sandbox's Spa file routes /api/ on this address to its API.
+    const apiURL = localPreview && apiOverride ? apiOverride : '/api/'
 
     const CALL_EVERY_MS = 3000
     const LIGHT_UP_MS = 140
@@ -201,7 +203,7 @@
 
     // Launchpad's public sandbox list holds each slot's name and expiry.
     const LAUNCHPAD_LIST = 'https://launchpad.mattjarrett.dev/api/guest/workspaces'
-    const slot = (/^(demo\d+)-api\./.exec(new URL(apiURL).hostname) ?? [])[1]
+    const slot = (/^(demo\d+)-api\./.exec(new URL(apiAddress).hostname) ?? [])[1]
     let expiresAt = 0
     let clickedAt = 0
     let ended = false
@@ -279,7 +281,7 @@
     function tile(type, name, about, on = true) {
       if (!tiles[name]) {
         // The API box is a quiet link to the API itself.
-        const href = { API: apiURL, 'Durable workflows': 'https://launchpad.mattjarrett.dev' }[name]
+        const href = { API: apiAddress, 'Durable workflows': 'https://launchpad.mattjarrett.dev' }[name]
         const el = href
           ? Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener noreferrer' })
           : document.createElement('div')
