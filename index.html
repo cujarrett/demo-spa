@@ -6,294 +6,122 @@
   <title>Your sandbox app - Created by Launchpad</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    /* Dark like Launchpad, so it feels related. A fuchsia accent and its own top bar,
-       so a guest can tell it is their own app and not another Launchpad page. */
-    :root {
-      color-scheme: dark;
-      --bg: #120f1a;
-      --surface: #1c1726;
-      --surface-alt: #251e33;
-      --border: #342a47;
-      --text: #ece6f5;
-      --text-dim: #9a8fae;
-      --accent: #e879f9;
-      --accent-strong: #c026d3;
-      --accent-soft: rgba(232, 121, 249, 0.14);
-      --ok: #4ade80;
-      --bad: #fb7185;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    html { background: var(--bg); }
+    html { color-scheme: dark; background: #262c36; }
     body {
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      line-height: 1.5;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem 1rem;
-      flex-wrap: wrap;
-      padding: 0.7rem 1rem;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(90deg, rgba(192, 38, 211, 0.18), transparent 60%);
-      font-size: 0.85rem;
-    }
-    .app-name { font-weight: 700; }
-    .app-name .sub { font-weight: 400; color: var(--text-dim); }
-    .made-by { color: var(--text-dim); }
-    .made-by a { color: var(--accent); }
-
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1.75rem 1rem 1.25rem;
-    }
-    h1 {
-      font-size: clamp(1.7rem, 6vw, 2.6rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    h1 b { color: var(--accent); }
-    .lede {
-      margin: 0.5rem 0 1.25rem;
-      color: var(--text-dim);
-      max-width: 40rem;
-    }
-    .lede strong { color: var(--text); }
-
-    .error-banner {
-      display: none;
-      margin-bottom: 1rem;
-      padding: 0.6rem 0.9rem;
-      border-radius: 10px;
-      background: rgba(251, 113, 133, 0.12);
-      color: var(--bad);
-      font-size: 0.85rem;
-    }
-
-    .services {
-      display: grid;
-      /* Four services fit one row on a laptop screen. */
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-    .service {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding: 1.1rem 1.2rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: border-color 0.4s;
+      min-height: 100dvh;
+      background: #262c36;
+      color: #fff;
+      font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .service.flash { border-color: var(--accent); }
-    .service-top {
+    a { color: inherit; }
+
+    header, footer { padding: 1.25rem clamp(1rem, 3vw, 2.5rem); }
+    footer { padding-block: 0.8rem; }
+    footer {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
     }
-    .product {
-      font-size: 1.05rem;
-      font-weight: 700;
+    h1 {
+      margin: 0.4rem 0 0.7rem;
+      font-size: clamp(3.8rem, 11vw, 10rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
     }
-    .where {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-    .state {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ok);
-    }
-    .service.error .state { color: var(--bad); }
-    .service.starting .state { color: var(--text-dim); }
-    .latency {
-      margin-top: 0.4rem;
-      font-family: var(--mono);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .latency small { font-size: 0.9rem; color: var(--text-dim); }
-    .spark { width: 100%; height: 28px; }
-    .spark polyline { fill: none; stroke: var(--accent-strong); stroke-width: 2; }
-    .did {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-    }
-    .count {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      font-family: var(--mono);
-    }
+    header strong { display: block; font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    .by { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; text-decoration: none; }
 
-    .not-added {
-      margin-top: 0.9rem;
-      font-size: 0.8rem;
-      color: var(--text-dim);
+    /* Launchpad's logo. The brackets draw, the arrow lifts off, then it keeps a slow float.
+       Each load picks three tile colours for the brackets. The arrow stays white. */
+    .mark { width: 2.75rem; margin-left: -0.35rem; }
+    .bracket path {
+      fill: none;
+      stroke: var(--logo);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 120;
+      animation: draw 0.7s ease-out both;
     }
+    .arrow {
+      fill: #fff;
+      animation:
+        rise 0.6s cubic-bezier(0.34, 1.3, 0.64, 1) 0.5s both,
+        float 2.8s ease-in-out 1.1s infinite;
+    }
+    @keyframes draw { from { stroke-dashoffset: 120; } }
+    @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+    @keyframes float { 50% { transform: translateY(-3px); } }
 
-    .live {
-      margin-top: 1.25rem;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-    .live a { color: var(--accent); }
-    .pulse {
-      display: inline-block;
-      width: 0.5rem;
-      height: 0.5rem;
-      margin-right: 0.35rem;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.3; } }
-    @media (prefers-reduced-motion: reduce) {
-      .pulse { animation: none; }
-      .service { transition: none; }
-    }
+    #lede { font-size: clamp(1.1rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-wrap: balance; }
 
-    .access {
-      margin-top: 1.25rem;
-      padding: 1.1rem 1.2rem;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+    /* One colour and one icon per type of thing. */
+    main { flex: 1; display: flex; flex-wrap: wrap; gap: 3px; }
+    .app { --tile: #8fff00; }
+    .cloud { --tile: #10122b; --text: #fff; --line: #8fff00; }
+    .security { --tile: #4b22ff; --text: #fff; }
+    .watch { --tile: #19e0e6; }
+    .workflow { --tile: #ff2ec4; }
+    .platform { --tile: #f7f3e3; }
+    .tile {
+      position: relative;
+      text-decoration: none;
+      flex: 1 1 22%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+      background: #323a47;
+      color: #aeb7c6;
+      transition: background 0.5s, color 0.5s;
     }
-    .access h2 { font-size: 1rem; margin-bottom: 0.5rem; }
-    .access ul { list-style: none; display: grid; gap: 0.45rem; }
-    .access li {
-      display: grid;
-      grid-template-columns: 1.25rem 1fr;
-      font-size: 0.9rem;
+    .tile.on { background: var(--tile); color: var(--text, #161a21); }
+    .name { font-size: clamp(1.05rem, 2vw, 1.9rem); white-space: nowrap; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+    .name { position: relative; display: flex; align-items: center; gap: 0.35em; }
+    .icon { flex: none; width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    /* A store's real round trips, newest on the right, drawn under its name. */
+    .graph { position: absolute; inset: auto 0 0; width: 100%; height: 30%; color: var(--line, #161a21); }
+    .graph path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; opacity: 0.67; vector-effect: non-scaling-stroke; }
+    /* The platform's usual time for this store, across every sandbox of the last week. */
+    .graph .usual { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.5; }
+    .ms small { margin-right: 0.6em; color: #fff; font-size: 0.65em; font-weight: 600; opacity: 0.75; }
+    .ms {
+      position: absolute;
+      top: clamp(0.4rem, 1vw, 0.9rem);
+      right: clamp(0.6rem, 1.2vw, 1.2rem);
+      color: var(--line, inherit);
+      font-size: clamp(0.8rem, 1.5vw, 1.4rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
-    .access li::before { content: "✓"; color: var(--ok); font-weight: 700; }
-    .tech {
-      padding: 0 0.35rem;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
+    .about { position: relative; font-size: clamp(0.8rem, 1.35vw, 1.25rem); min-height: 1.4em; font-variant-numeric: tabular-nums; }
+    @media (max-width: 700px) {
+      .tile { flex-basis: 40%; padding: 0.5rem 0.4rem 0.5rem 1rem; }
+      /* Phone tiles are short, so the graph sits beside the words. */
+      .ms small { display: none; }
+      .graph { left: auto; width: 42%; height: 55%; }
+      header, footer { padding-block: 0.9rem; }
     }
-
-    /* Phones get one compact row per service, so every service fits on the first screen. */
-    @media (max-width: 600px) {
-      main { padding-top: 1.25rem; }
-      .lede { margin-bottom: 1rem; font-size: 0.9rem; }
-      .services { gap: 0.5rem; }
-      .service {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas: "top lat" "did spark";
-        gap: 0.1rem 0.75rem;
-        align-items: center;
-        padding: 0.65rem 0.9rem;
-        border-radius: 12px;
-      }
-      .service-top { grid-area: top; justify-content: flex-start; }
-      .service-top > div { display: flex; align-items: baseline; gap: 0.4rem; min-width: 0; }
-      .service.ok .state { display: none; }
-      .service.ok .product::before {
-        content: "";
-        display: inline-block;
-        width: 0.45rem;
-        height: 0.45rem;
-        margin: 0 0.4rem 0.1rem 0;
-        border-radius: 50%;
-        background: var(--ok);
-      }
-      .product { font-size: 0.95rem; white-space: nowrap; }
-      .where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .latency { grid-area: lat; margin: 0; font-size: 1.35rem; text-align: right; }
-      .latency small { font-size: 0.7rem; }
-      .spark { grid-area: spark; width: 4rem; height: 16px; }
-      .did { grid-area: did; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .count { display: none; }
-      .live { margin-top: 0.75rem; }
-      .access { margin-top: 1.25rem; padding: 0.9rem 1rem; }
-      .access li { font-size: 0.85rem; }
-    }
-
-    /* The Launchpad mark in this page's colours. The brackets draw and the arrow lifts
-       when the footer scrolls into view, then the arrow keeps a slow float. */
-    .footer { display: flex; justify-content: center; padding: 0.5rem 1rem 1.5rem; }
-    .footer a { display: inline-flex; line-height: 0; }
-    .mark { width: 3rem; height: auto; }
-    .mark .bracket path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-    /* Near-white arrow inside pink brackets, so the two parts read apart. */
-    .mark .arrow { fill: #fdf4ff; }
-    .mark.animate .bracket path { stroke-dasharray: 120; animation: mark-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) both; }
-    .mark.animate .bracket path:last-child { animation-delay: 0.08s; }
-    .mark.animate .arrow {
-      animation: mark-rise 0.5s cubic-bezier(0.34, 1.3, 0.64, 1) 0.4s both, mark-float 2.4s ease-in-out 1s infinite;
-    }
-    .footer a:hover .bracket path { stroke: var(--accent-strong); }
-    @keyframes mark-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
-    @keyframes mark-rise { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    @keyframes mark-float { 50% { transform: translateY(-3px); } }
-    @media (prefers-reduced-motion: reduce) {
-      .mark.animate .bracket path, .mark.animate .arrow { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
-    }
-
-    details { margin-top: 1rem; }
-    summary { cursor: pointer; color: var(--text-dim); font-size: 0.85rem; }
-    pre {
-      margin-top: 0.6rem;
-      padding: 1rem;
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      line-height: 1.6;
-    }
+    @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .mark * { animation: none; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="app-name"><span id="workspace-name">your app</span> <span class="sub">· your sandbox app</span></div>
-    <div class="made-by">Made by <a href="https://launchpad.mattjarrett.dev" target="_blank" rel="noopener noreferrer">Launchpad</a> · <span id="countdown">deleted within 10 minutes</span></div>
+  <header>
+    <strong>Your app, ready in</strong>
+    <h1>One click.</h1>
+    <p id="lede">Your website is live. Calling your API…</p>
   </header>
 
-  <main>
-    <h1>Hello from <b id="hello-name">your app</b></h1>
-    <p class="lede">
-      <strong>Real round trips</strong> from your API to its services, every 5 seconds.
-    </p>
+  <main id="tiles"></main>
 
-    <div class="error-banner" id="error-banner"></div>
-
-    <div class="services" id="services"></div>
-    <p class="not-added" id="not-added"></p>
-
-    <p class="live" id="live"></p>
-
-    <section class="access" id="access" hidden>
-      <h2>How your API got in</h2>
-      <ul id="access-list"></ul>
-    </section>
-
-    <details id="raw" hidden>
-      <summary>What the API sent</summary>
-      <pre id="raw-json"></pre>
-    </details>
-  </main>
-
-  <footer class="footer">
-    <a href="https://launchpad.mattjarrett.dev" target="_blank" rel="noopener noreferrer" title="Made by Launchpad">
-      <svg class="mark" id="mark" viewBox="0 0 80 64" role="img" aria-label="Launchpad">
+  <footer>
+    <a class="by" href="https://launchpad.mattjarrett.dev" target="_blank" rel="noopener noreferrer">
+      <svg class="mark" viewBox="0 0 80 64" aria-hidden="true">
         <g class="bracket">
           <path d="M27 10 H14 V54 H27" />
           <path d="M53 10 H66 V54 H53" />
@@ -303,10 +131,16 @@
           <rect x="35.5" y="29" width="9" height="22" rx="4.5" />
         </g>
       </svg>
+      <span id="by">Built by Launchpad</span>
     </a>
+    <span id="countdown">Deleted within 10 minutes</span>
   </footer>
 
   <script>
+    const logoColours = ['#8fff00', '#19e0e6', '#ff2ec4']
+    const logoColour = logoColours[Math.floor(Math.random() * logoColours.length)]
+    document.documentElement.style.setProperty('--logo', logoColour)
+
     const hostname = window.location.hostname
     const apiBase = hostname.replace(/^(demo\d+)\./, '$1-api.')
 
@@ -319,192 +153,273 @@
     const apiOverride = /^https?:\/\//i.test(rawOverride ?? '') ? rawOverride : null
     const apiURL = localPreview && apiOverride ? apiOverride : `https://${apiBase}/`
 
-    const POLL_MS = 5000
-    const HISTORY = 12
+    const CALL_EVERY_MS = 3000
+    const LIGHT_UP_MS = 140
+    const SLOW_AFTER_MISSES = 10
+    const GRAPH_MS = 40000
+    // The graph runs this far behind, so the next reading is in before its spot slides into view.
+    const GRAPH_LAG_MS = 4500
 
-    // What each service is, where it runs, and how the API got access.
-    // Access lines describe how the platform wires each kind. They name no resource.
-    const SERVICES = {
-      'NoSQL Database': {
-        product: 'DynamoDB', where: 'table in AWS',
-        access: 'Its own <span class="tech">AWS IAM</span> role. No stored keys.',
-      },
-      'Object Storage': {
-        product: 'S3', where: 'bucket in AWS',
-        access: 'Its own <span class="tech">AWS IAM</span> role. No stored keys.',
-      },
-      'SQL Database': {
-        product: 'Postgres', where: 'database in cluster',
-        access: '<span class="tech">Postgres</span> password, in a private file.',
-      },
-      'Cache': {
-        product: 'Redis', where: 'cache in cluster',
-        access: '<span class="tech">Redis</span> password, in a private file.',
-      },
-      'Topic': {
-        product: 'NATS topic', where: 'messaging in cluster',
-        access: 'Connection details for its <span class="tech">NATS</span> stream, set by the platform when the pod starts.',
-      },
-      'Subscription': {
-        product: 'NATS subscription', where: 'messaging in cluster',
-        access: 'Connection details for its <span class="tech">NATS</span> subscription, set by the platform when the pod starts.',
-      },
+    const STORES = {
+      'SQL Database': ['Postgres', 'SQL database'],
+      'Cache': ['Redis', 'Fast cache'],
+      'NoSQL Database': ['DynamoDB', 'NoSQL in AWS'],
+      'Object Storage': ['S3', 'Files in AWS'],
+      'Topic': ['NATS topic', 'Sends messages'],
+      'Subscription': ['NATS inbox', 'Receives messages'],
     }
-    const ALWAYS = 'Allow-listed callers only. All traffic encrypted.'
+    // Every tile holds its place from the start, dark until the API answers.
+    // Tiles of one type sit together.
+    const TILES = [
+      ['app', 'Website', 'You are looking at it', 'window'],
+      ['app', 'API', 'Running and healthy', 'code'],
+      ['workflow', 'Durable workflows', 'Try this demo next', 'loop'],
+      ['watch', 'Observability', 'Metrics from minute one', 'chart'],
+      ['cloud', 'Postgres', 'SQL database', 'disk'],
+      ['cloud', 'Redis', 'Fast cache', 'disk'],
+      ['cloud', 'DynamoDB', 'NoSQL in AWS', 'disk'],
+      ['cloud', 'S3', 'Files in AWS', 'disk'],
+      ['security', 'SPIFFE identity', 'Encrypted and verified', 'shield'],
+      ['security', 'AWS access', 'No keys to manage', 'key'],
+      ['platform', 'Service binding', 'Hosts and logins, wired in', 'plug'],
+      ['platform', 'Cloud choice', 'Public or private', 'cloud'],
+    ]
+    const ICONS = {
+      window: 'M3 4h18v16H3zM3 9h18',
+      code: 'M8 6l-6 6 6 6M16 6l6 6-6 6',
+      disk: 'M4 6a8 3 0 0 0 16 0a8 3 0 0 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+      shield: 'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6',
+      key: 'M11 12a4 4 0 1 0-8 0a4 4 0 0 0 8 0h10v4M17 12v3',
+      chart: 'M3 3v18h18M7 16l4-5 3 3 6-8',
+      plug: 'M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5',
+      loop: 'M20 11a8 8 0 0 0-14-4L3 9M3 4v5h5M4 13a8 8 0 0 0 14 4L21 15M21 20v-5h-5',
+      cloud: 'M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 10a4.5 4.5 0 0 1 0 9z',
+    }
 
-    // Launchpad's public sandbox list holds each slot's expiry, for the countdown.
+    const $ = id => document.getElementById(id)
+    const wait = ms => new Promise(done => setTimeout(done, ms))
+
+    // Launchpad's public sandbox list holds each slot's name and expiry.
     const LAUNCHPAD_LIST = 'https://launchpad.mattjarrett.dev/api/guest/workspaces'
-    const slot = (/^(demo\d+)\./.exec(hostname) ?? [])[1]
+    const slot = (/^(demo\d+)-api\./.exec(new URL(apiURL).hostname) ?? [])[1]
     let expiresAt = 0
-    let sandboxName = ''
+    let clickedAt = 0
+    let ended = false
 
-    async function loadExpiry() {
+    // Launchpad's usual round trip to each store in ms, keyed by demo-api's store name.
+    let usual = {}
+    async function loadUsual() {
+      try {
+        const res = await fetch('https://launchpad.mattjarrett.dev/api/guest/baseline')
+        if (res.ok) usual = await res.json()
+      } catch { /* The graphs show without it. */ }
+    }
+
+    // The build time lands seconds after the app goes live, so the page asks again for a minute.
+    async function loadSandbox(triesLeft = 12) {
       if (!slot) return
       try {
         const res = await fetch(LAUNCHPAD_LIST, { cache: 'no-store' })
-        const list = await res.json()
-        const mine = list.find(w => w.slot === slot)
+        const mine = (await res.json()).find(w => w.slot === slot)
         const t = Date.parse(mine?.expiresAt ?? '')
         if (!Number.isNaN(t)) expiresAt = t
-        sandboxName = mine?.name ?? ''
-        if (sandboxName) showName(sandboxName)
+        if (mine?.name) showName(mine.name)
+        const clicked = Date.parse(mine?.createdAt ?? '')
+        if (!Number.isNaN(clicked)) {
+          clickedAt = clicked
+          if (live) showLive()
+        }
+        const took = mine?.buildSeconds
+        if (took) return void ($('by').textContent = `Built in ${took} seconds by Launchpad`)
       } catch { /* Keeps the "within 10 minutes" fallback. */ }
+      if (triesLeft > 0 && !ended) setTimeout(() => loadSandbox(triesLeft - 1), 5000)
     }
 
-    function renderCountdown() {
+    function showCountdown() {
       if (!expiresAt) return
       const left = Math.max(0, expiresAt - Date.now())
-      const m = Math.floor(left / 60000)
       const sec = String(Math.floor((left % 60000) / 1000)).padStart(2, '0')
-      document.getElementById('countdown').textContent = left > 0 ? `deleted in ${m}:${sec}` : 'being deleted now'
+      $('countdown').textContent = left > 0 ? `Deleted in ${Math.floor(left / 60000)}:${sec}` : 'Sandbox ended'
+      if (left > 0 || ended) return
+      ended = true
+      $('lede').textContent = "That's your 10 minutes. Launchpad is cleaning up."
+      for (const key in tiles) {
+        tiles[key].on = false
+        tiles[key].el.classList.remove('on')
+        showLatency(tiles[key], null)
+      }
     }
 
-    const history = {}
-    const rounds = {}
-    let lastChecked = 0
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-    }
-
-    // demo-api ends each detail with its round-trip time, such as "(9ms)".
-    function splitLatency(detail) {
-      const m = /\s*\((\d+(?:\.\d+)?)(m?s)\)\s*$/.exec(detail ?? '')
-      if (!m) return [detail ?? '', null]
-      const ms = m[2] === 's' ? Number(m[1]) * 1000 : Number(m[1])
-      return [detail.slice(0, m.index), ms]
-    }
-
-    function sparkline(values) {
-      if (values.length < 2) return ''
-      const max = Math.max(...values), min = Math.min(...values)
-      const span = max - min || 1
-      const pts = values.map((v, i) => {
-        const x = (i / (HISTORY - 1)) * 100
-        const y = 26 - ((v - min) / span) * 24
-        return `${x.toFixed(1)},${y.toFixed(1)}`
-      }).join(' ')
-      return `<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`
-    }
-
-    function serviceCard(i) {
-      const info = SERVICES[i.name] ?? { product: i.name, where: '' }
-      const [did, ms] = splitLatency(i.detail)
-      const state = { ok: 'Connected', error: 'Failing', starting: 'Starting…' }[i.status] ?? i.status
-      const latency = i.status === 'ok' && ms !== null
-        ? `<div class="latency">${escapeHtml(Math.round(ms))}<small> ms</small></div>${sparkline(history[i.name] ?? [])}`
-        : ''
-      const count = i.status === 'ok' ? `<div class="count">round trip #${rounds[i.name] ?? 0}</div>` : ''
-      return `<div class="service ${escapeHtml(i.status)}" data-name="${escapeHtml(i.name)}">
-        <div class="service-top">
-          <div><div class="product">${escapeHtml(info.product)}</div><div class="where">${escapeHtml(info.where)}</div></div>
-          <div class="state">${escapeHtml(state)}</div>
-        </div>
-        ${latency}
-        <div class="did">${escapeHtml(i.status === 'starting' ? 'Waiting for it to come up' : did)}</div>
-        ${count}
-      </div>`
-    }
-
-    // Launchpad's list knows the sandbox name. The API's answer is the fallback.
+    let appName = ''
     function showName(workspace) {
-      const name = workspace.replace(/^guest-/, '') || 'your app'
-      document.getElementById('workspace-name').textContent = name
-      document.getElementById('hello-name').textContent = name
+      const name = workspace.replace(/^guest-?/, '')
+      if (!name) return
+      appName = name
       document.title = `${name} - Created by Launchpad`
     }
 
-    function render(data) {
-      showName(sandboxName || (data.workspace ?? ''))
+    let live = false
+    function showLive() {
+      live = true
+      if (ended) return
+      const sec = Math.max(0, Math.floor((Date.now() - clickedAt) / 1000))
+      const age = sec < 60 ? `${sec} seconds` : `${Math.floor(sec / 60)}m ${sec % 60}s`
+      $('lede').textContent = clickedAt ? `${age} ago, ${appName || 'this'} didn't exist.` : 'Built, connected and secured by Launchpad.'
+    }
 
-      const list = data.integrations ?? []
-      const added = list.filter(i => i.status !== 'not_configured')
-      for (const i of added) {
-        const [, ms] = splitLatency(i.detail)
-        if (i.status === 'ok' && ms !== null) {
-          history[i.name] = [...(history[i.name] ?? []), ms].slice(-HISTORY)
-          rounds[i.name] = (rounds[i.name] ?? 0) + 1
+    // Tiles light up one after another, so the page builds itself in front of the guest.
+    const tiles = {}
+    let nextLight = 0
+    function svg(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+      for (const key in attrs) el.setAttribute(key, attrs[key])
+      return el
+    }
+
+    function tile(type, name, about, on = true) {
+      if (!tiles[name]) {
+        // The API box is a quiet link to the API itself.
+        const href = { API: apiURL, 'Durable workflows': 'https://launchpad.mattjarrett.dev' }[name]
+        const el = href
+          ? Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener noreferrer' })
+          : document.createElement('div')
+        el.className = `tile ${type}`
+        for (const cls of ['name', 'about']) {
+          el.append(Object.assign(document.createElement('div'), { className: cls }))
         }
+        const icon = svg('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' })
+        icon.append(svg('path', { d: ICONS[TILES.find(t => t[1] === name)?.[3] ?? 'plug'] }))
+        el.firstChild.append(icon, name)
+        $('tiles').append(el)
+        tiles[name] = { el, on: false }
       }
-
-      const grid = document.getElementById('services')
-      grid.innerHTML = added.length
-        ? added.map(serviceCard).join('')
-        : '<p class="did">Your API answered. Add a database or storage in Launchpad to see it connect.</p>'
-      // A brief outline on each card, so the refresh is visible.
-      grid.querySelectorAll('.service.ok').forEach(el => {
-        el.classList.add('flash')
-        setTimeout(() => el.classList.remove('flash'), 600)
-      })
-
-      const missing = list.filter(i => i.status === 'not_configured').map(i => SERVICES[i.name]?.product ?? i.name)
-      document.getElementById('not-added').textContent = missing.length ? `Not added to this sandbox: ${missing.join(', ')}.` : ''
-
-      // Fixed strings from SERVICES only, so no API value reaches this markup.
-      const lines = [...new Set(added.map(i => SERVICES[i.name]?.access).filter(Boolean)), ALWAYS]
-      document.getElementById('access-list').innerHTML = lines.map(l => `<li><span>${l}</span></li>`).join('')
-      document.getElementById('access').hidden = false
-
-      document.getElementById('raw-json').textContent = JSON.stringify(data, null, 2)
-      document.getElementById('raw').hidden = false
-    }
-
-    function renderLive() {
-      const host = escapeHtml(new URL(apiURL).host)
-      const ago = lastChecked ? Math.round((Date.now() - lastChecked) / 1000) : null
-      document.getElementById('live').innerHTML =
-        `<span class="pulse"></span>Live from <a href="${escapeHtml(apiURL)}" target="_blank" rel="noopener noreferrer">${host}</a>`
-        + (ago === null ? '' : ` · checked ${ago}s ago`)
-    }
-
-    async function poll() {
-      const banner = document.getElementById('error-banner')
-      try {
-        const res = await fetch(apiURL, { cache: 'no-store' })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        render(await res.json())
-        lastChecked = Date.now()
-        banner.style.display = 'none'
-      } catch (err) {
-        // A network error usually means the API is still starting.
-        banner.textContent = err.message === 'Failed to fetch'
-          ? 'Your API is still starting. Trying again…'
-          : `Your API answered with an error (${err.message}). Trying again…`
-        banner.style.display = 'block'
+      const t = tiles[name]
+      t.el.querySelector('.about').textContent = about
+      if (on && !t.on) {
+        nextLight = Math.max(nextLight + LIGHT_UP_MS, performance.now())
+        setTimeout(() => t.el.classList.toggle('on', t.on), nextLight - performance.now())
+      } else if (!on) {
+        t.el.classList.remove('on')
       }
-      renderLive()
+      t.on = on
     }
 
-    // The footer sits below the fold, so the mark animates when it comes into view.
-    const mark = document.getElementById('mark')
-    new IntersectionObserver(([e], obs) => {
-      if (e.isIntersecting) { mark.classList.add('animate'); obs.disconnect() }
-    }).observe(mark)
+    function drop(name) {
+      tiles[name]?.el.remove()
+      delete tiles[name]
+    }
 
-    poll()
-    loadExpiry()
-    setInterval(poll, POLL_MS)
-    setInterval(() => { renderLive(); renderCountdown() }, 1000)
+    // demo-api ends each detail with its round-trip time, such as "(9ms)".
+    function roundTrip(detail) {
+      const m = /\((\d+)ms\)\s*$/.exec(detail ?? '')
+      return m ? Number(m[1]) : null
+    }
+
+    function showLatency(t, ms, usualMs) {
+      if (ms === null) {
+        t.el.querySelectorAll('.graph, .ms').forEach(el => el.remove())
+        return void (t.graph = null)
+      }
+      if (!t.graph) {
+        const graph = svg('svg', { class: 'graph', viewBox: '0 0 100 40', preserveAspectRatio: 'none', 'aria-hidden': 'true' })
+        const line = svg('path', {})
+        const usualLine = svg('path', { class: 'usual' })
+        const label = Object.assign(document.createElement('div'), { className: 'ms' })
+        const usualLabel = document.createElement('small')
+        const liveLabel = document.createElement('span')
+        label.append(usualLabel, liveLabel)
+        graph.append(usualLine, line)
+        t.el.prepend(graph)
+        t.el.append(label)
+        t.graph = { line, usualLine, usualLabel, liveLabel, readings: [] }
+      }
+      const g = t.graph
+      const now = performance.now()
+      g.readings = [...g.readings.filter(p => now - p.at < GRAPH_MS + GRAPH_LAG_MS * 2), { at: now, ms }]
+      g.usualMs = usualMs
+      g.usualLabel.textContent = usualMs ? `platform ${usualMs} ms` : ''
+      g.liveLabel.textContent = ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`
+      if (CALM) drawGraphs(now + GRAPH_LAG_MS, 1)
+    }
+
+    // One scale for every store, from zero to the slowest reading on show, so they compare fairly.
+    // It eases to a new top, and readings slide left as they age, so nothing jumps.
+    let scaleTop = 0
+    function drawGraphs(now, ease) {
+      const graphs = Object.values(tiles).flatMap(t => t.graph ?? [])
+      const slowest = Math.max(1, ...graphs.flatMap(g => [g.usualMs || 0, ...g.readings.map(p => p.ms)]))
+      scaleTop = scaleTop ? scaleTop + (slowest - scaleTop) * ease : slowest
+      for (const g of graphs) drawGraph(g, now)
+    }
+
+    const height = ms => 37 - (ms / scaleTop) * 34
+    function drawGraph(g, now) {
+      if (g.usualMs) g.usualLine.setAttribute('d', `M0 ${height(g.usualMs)}H100`)
+      let d = ''
+      let lastX, lastY
+      for (const p of g.readings) {
+        const x = 100 - ((now - GRAPH_LAG_MS - p.at) / GRAPH_MS) * 100
+        const y = height(p.ms)
+        const mid = (lastX + x) / 2
+        d += d ? `C${mid} ${lastY} ${mid} ${y} ${x} ${y}` : `M${x} ${y}`
+        lastX = x
+        lastY = y
+      }
+      g.line.setAttribute('d', d)
+    }
+
+    const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    function animateGraphs(now) {
+      drawGraphs(now, 0.04)
+      requestAnimationFrame(animateGraphs)
+    }
+    if (!CALM) requestAnimationFrame(animateGraphs)
+
+    function showStore({ name, status, detail }) {
+      const [title, about] = STORES[name] ?? [name, 'Connected']
+      const ok = status === 'ok'
+      tile('cloud', title, ok ? about : status === 'starting' ? 'Starting…' : 'Not answering', ok)
+      showLatency(tiles[title], ok ? roundTrip(detail) : null, usual[name])
+    }
+
+    let misses = 0
+    async function loop() {
+      while (!ended) {
+        try {
+          const res = await fetch(apiURL, { cache: 'no-store' })
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          const data = await res.json()
+          if (ended) return
+          misses = 0
+          if (!expiresAt && data.workspace) showName(data.workspace)
+          const list = data.integrations ?? []
+          const has = (...names) => list.some(i => names.includes(i.name))
+          // A guest can switch a store off, so its waiting tile goes away.
+          for (const key in STORES) if (!has(key)) drop(STORES[key][0])
+          list.forEach(showStore)
+          if (!list.length) drop('Service binding')
+          if (!has('NoSQL Database', 'Object Storage')) drop('AWS access')
+          for (const [type, name, about] of TILES) if (type !== 'cloud' && tiles[name]) tile(type, name, about)
+          if (list.every(i => i.status === 'ok')) showLive()
+          else if (!live) $('lede').textContent = 'Your API is live. Connecting its data stores…'
+        } catch {
+          if (ended) return
+          misses++
+          const late = live || misses > SLOW_AFTER_MISSES
+          tile('app', 'API', late ? 'Not answering, retrying' : 'Starting…', false)
+          if (late && !live) $('lede').textContent = 'Your API is taking longer than usual.'
+        }
+        await wait(CALL_EVERY_MS)
+      }
+    }
+
+    for (const [type, name, about] of TILES) {
+      tile(type, name, name === 'API' ? 'Starting…' : about, name === 'Website')
+    }
+    loadUsual()
+    loop()
+    loadSandbox()
+    setInterval(() => { showCountdown(); if (live) showLive() }, 1000)
   </script>
 </body>
 </html>
