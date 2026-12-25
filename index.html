@@ -137,7 +137,7 @@
 
   <script>
     const hostname = window.location.hostname
-    const apiBase = hostname.replace(/^(demo\d+)\./, '$1-api.')
+    const apiBase = hostname.replace(/^([^.]+)\.mattjarrett\.dev$/, '$1-api.mattjarrett.dev')
 
     // A local preview has no sandbox hostname to derive the API from, so ?api=
     // points at a real one. Honoured only when the page itself is served locally,
@@ -196,9 +196,10 @@
     const $ = id => document.getElementById(id)
     const wait = ms => new Promise(done => setTimeout(done, ms))
 
-    // Launchpad's public sandbox list holds each slot's name and expiry.
+    // Launchpad's public sandbox list holds each sandbox's name and expiry.
+    // The API's address starts with that name, without the "guest-" prefix.
     const LAUNCHPAD_LIST = 'https://launchpad.mattjarrett.dev/api/guest/workspaces'
-    const slot = (/^(demo\d+)-api\./.exec(new URL(apiAddress).hostname) ?? [])[1]
+    const sandbox = (/^([^.]+)-api\./.exec(new URL(apiAddress).hostname) ?? [])[1]
     let expiresAt = 0
     let clickedAt = 0
     let ended = false
@@ -214,10 +215,10 @@
 
     // The build time lands seconds after the app goes live, so the page asks again for a minute.
     async function loadSandbox(triesLeft = 12) {
-      if (!slot) return
+      if (!sandbox) return
       try {
         const res = await fetch(LAUNCHPAD_LIST, { cache: 'no-store' })
-        const mine = (await res.json()).find(w => w.slot === slot)
+        const mine = (await res.json()).find(w => w.name === `guest-${sandbox}`)
         const t = Date.parse(mine?.expiresAt ?? '')
         if (!Number.isNaN(t)) expiresAt = t
         if (mine?.name) showName(mine.name)
