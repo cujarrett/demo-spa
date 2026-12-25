@@ -6,7 +6,9 @@
   <title>Your sandbox app - Created by Launchpad</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { color-scheme: dark; background: #262c36; }
+    /* 16px on a 14 inch MacBook Pro (1512 x 861) and smaller.
+       Bigger windows scale every rem size up, so text keeps pace with the tiles. */
+    html { color-scheme: dark; background: #262c36; font-size: clamp(16px, min(100vw / 94.5, 100vh / 53.8), 32px); }
     body {
       display: flex;
       flex-direction: column;
@@ -19,13 +21,7 @@
 
     header, footer { padding: 1.25rem clamp(1rem, 3vw, 2.5rem); }
     footer { padding-block: 0.8rem; }
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.25rem 1.5rem;
-    }
+    footer { text-align: center; }
     h1 {
       margin: 0.4rem 0 0.7rem;
       /* The longest name, 16 letters, fits on one line of a phone. */
@@ -83,6 +79,13 @@
     .tile.on { background: var(--tile); color: var(--text, #161a21); }
     .name { font-size: clamp(1.05rem, 2vw, 1.9rem); white-space: nowrap; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
     .name { position: relative; display: flex; align-items: center; gap: 0.35em; }
+    .name a, .about a { text-underline-offset: 0.15em; }
+    /* A product's own logo is a filled shape, unlike the line icons. */
+    .icon.logo { fill: currentColor; stroke: none; }
+    /* The build time is the headline, so its tile is two wide with the biggest type. */
+    .tile.speed { flex: 2 1 45%; --tile: #8fff00; }
+    .speed .name { font-size: clamp(2rem, 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+    .speed .icon { display: none; }
     .icon { flex: none; width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     /* A store's real round trips, newest on the right, drawn under its name. */
     .graph { position: absolute; inset: auto 0 0; width: 100%; height: 30%; color: var(--line, #161a21); }
@@ -102,6 +105,7 @@
     .about { position: relative; font-size: clamp(0.8rem, 1.35vw, 1.25rem); min-height: 1.4em; font-variant-numeric: tabular-nums; }
     @media (max-width: 700px) {
       .tile { flex-basis: 40%; padding: 0.5rem 0.4rem 0.5rem 1rem; }
+      .tile.speed { flex-basis: 100%; }
       /* Phone tiles are short, so the graph keeps to the strip under the words. */
       .ms small { display: none; }
       .graph { height: 24%; }
@@ -131,7 +135,7 @@
           <rect x="35.5" y="29" width="9" height="22" rx="4.5" />
         </g>
       </svg>
-      <span id="by">Built by Launchpad</span>
+      <span>Built by Launchpad</span>
     </a>
   </footer>
 
@@ -166,21 +170,31 @@
       'Subscription': ['NATS inbox', 'Receives messages'],
     }
     // Every tile holds its place from the start, dark until the API answers.
-    // Tiles of one type sit together.
+    // Rows read top to bottom: the app, what the platform did, its data stores, then where to look next.
     const TILES = [
       ['app', 'Website', 'You are looking at it', 'window'],
       ['app', 'API', 'Running and healthy', 'code'],
-      ['workflow', 'Durable workflows', 'Try this demo next', 'loop'],
-      ['watch', 'Observability', 'Metrics from minute one', 'chart'],
+      ['speed', 'Build time', 'From your click to a live app', 'plug'],
+      ['platform', 'Service binding', 'Connection details & credentials, auto wired', 'plug'],
+      ['platform', 'Cloud choice', 'Public or private', 'cloud'],
+      ['security', 'Service mesh', 'Auto configured', 'shield'],
+      ['security', 'Workload identity', 'No cloud keys stored', 'key'],
       ['cloud', 'Postgres', 'SQL database', 'disk'],
       ['cloud', 'Redis', 'Fast cache', 'disk'],
       ['cloud', 'DynamoDB', 'NoSQL in AWS', 'disk'],
       ['cloud', 'S3', 'Files in AWS', 'disk'],
-      ['security', 'SPIFFE identity', 'Encrypted and verified', 'shield'],
-      ['security', 'AWS access', 'No keys to manage', 'key'],
-      ['platform', 'Service binding', 'Hosts and logins, wired in', 'plug'],
-      ['platform', 'Cloud choice', 'Public or private', 'cloud'],
+      ['platform', 'CNCF', 'Open source, nothing novel', 'grid'],
+      ['watch', 'Observability', 'Metrics from minute one', 'chart'],
+      ['workflow', 'Durable workflows', 'Try this demo next', 'temporal'],
     ]
+    // A whole tile can be one link. The CNCF tile has two, one on each line.
+    const LINKS = {
+      API: apiAddress,
+      'Durable workflows': 'https://launchpad.mattjarrett.dev',
+    }
+    const LINE_LINKS = {
+      CNCF: ['https://landscape.cncf.io/', 'https://github.com/cujarrett/homelab/blob/main/docs/nothing-novel.md'],
+    }
     const ICONS = {
       window: 'M3 4h18v16H3zM3 9h18',
       code: 'M8 6l-6 6 6 6M16 6l6 6-6 6',
@@ -191,6 +205,9 @@
       plug: 'M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5',
       loop: 'M20 11a8 8 0 0 0-14-4L3 9M3 4v5h5M4 13a8 8 0 0 0 14 4L21 15M21 20v-5h-5',
       cloud: 'M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 10a4.5 4.5 0 0 1 0 9z',
+      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      // Temporal's logo, from the simple-icons set.
+      temporal: 'M16.206 7.794C15.64 3.546 14.204 0 12 0 9.796 0 8.361 3.546 7.794 7.794 3.546 8.36 0 9.796 0 12c0 2.204 3.546 3.639 7.794 4.206C8.36 20.453 9.796 24 12 24c2.204 0 3.639-3.546 4.206-7.794C20.454 15.64 24 14.204 24 12c0-2.204-3.547-3.64-7.794-4.206Zm-8.55 7.174c-4.069-.587-6.44-1.932-6.44-2.969 0-1.036 2.372-2.381 6.44-2.969-.09.98-.137 1.98-.137 2.97 0 .99.047 1.99.137 2.968zM12 1.215c1.036 0 2.381 2.372 2.969 6.44a32.718 32.718 0 0 0-5.938 0c.587-4.068 1.932-6.44 2.969-6.44Zm4.344 13.753c-.2.03-1.022.126-1.23.146-.02.209-.117 1.03-.145 1.23-.588 4.068-1.933 6.44-2.97 6.44-1.036 0-2.38-2.372-2.968-6.44-.03-.2-.126-1.022-.147-1.23a31.833 31.833 0 0 1 0-6.23 31.813 31.813 0 0 1 7.46.146c4.068.587 6.442 1.933 6.442 2.969-.001 1.036-2.374 2.382-6.442 2.97z',
     }
 
     const $ = id => document.getElementById(id)
@@ -228,9 +245,10 @@
           if (live) showLive()
         }
         const took = mine?.buildSeconds
-        if (took) return void ($('by').textContent = `Built in ${took} seconds by Launchpad`)
+        if (took) return showSpeed(took)
       } catch { /* The page keeps its "within 10 minutes" line. */ }
       if (triesLeft > 0 && !ended) setTimeout(() => loadSandbox(triesLeft - 1), 5000)
+      else drop('Build time')
     }
 
     function endIfExpired() {
@@ -275,8 +293,7 @@
 
     function tile(type, name, about, on = true) {
       if (!tiles[name]) {
-        // The API box is a quiet link to the API itself.
-        const href = { API: apiAddress, 'Durable workflows': 'https://launchpad.mattjarrett.dev' }[name]
+        const href = LINKS[name]
         const el = href
           ? Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener noreferrer' })
           : document.createElement('div')
@@ -284,14 +301,22 @@
         for (const cls of ['name', 'about']) {
           el.append(Object.assign(document.createElement('div'), { className: cls }))
         }
-        const icon = svg('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' })
-        icon.append(svg('path', { d: ICONS[TILES.find(t => t[1] === name)?.[3] ?? 'plug'] }))
+        const shape = TILES.find(t => t[1] === name)?.[3] ?? 'plug'
+        const icon = svg('svg', { class: shape === 'temporal' ? 'icon logo' : 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' })
+        icon.append(svg('path', { d: ICONS[shape] }))
         el.firstChild.append(icon, name)
+        // Each line of a two-link tile is its own link, so the words go inside it.
+        LINE_LINKS[name]?.forEach((to, i) => {
+          const link = Object.assign(document.createElement('a'), { href: to, target: '_blank', rel: 'noopener noreferrer' })
+          link.append(...(i ? [] : [el.children[i].lastChild]))
+          el.children[i].append(link)
+        })
         $('tiles').append(el)
         tiles[name] = { el, on: false }
       }
       const t = tiles[name]
-      t.el.querySelector('.about').textContent = about
+      const line = t.el.querySelector('.about')
+      ;(line.querySelector('a') ?? line).textContent = about
       if (on && !t.on) {
         nextLight = Math.max(nextLight + LIGHT_UP_MS, performance.now())
         setTimeout(() => t.el.classList.toggle('on', t.on), nextLight - performance.now())
@@ -299,6 +324,13 @@
         t.el.classList.remove('on')
       }
       t.on = on
+    }
+
+    // The headline tile: its name becomes the time Launchpad took.
+    function showSpeed(seconds) {
+      if (!tiles['Build time']) return
+      tiles['Build time'].el.querySelector('.name').lastChild.textContent = `${seconds} seconds`
+      tile('speed', 'Build time', 'From your click to a live app')
     }
 
     function drop(name) {
@@ -405,8 +437,8 @@
           for (const key in STORES) if (!has(key)) drop(STORES[key][0])
           list.forEach(showStore)
           if (!list.length) drop('Service binding')
-          if (!has('NoSQL Database', 'Object Storage')) drop('AWS access')
-          for (const [type, name, about] of TILES) if (type !== 'cloud' && tiles[name]) tile(type, name, about)
+          if (!has('NoSQL Database', 'Object Storage')) drop('Workload identity')
+          for (const [type, name, about] of TILES) if (!['cloud', 'speed'].includes(type) && tiles[name]) tile(type, name, about)
           if (list.every(i => i.status === 'ok')) showLive()
           else if (!live) $('lede').textContent = 'Your API is live. Connecting its data stores…'
         } catch {

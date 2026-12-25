@@ -9,6 +9,13 @@ The sample Spa that Launchpad guest sandboxes run. One static `index.html`, serv
 - **Always give a suggested commit message** when a task needs a commit. Give `git add`, with every file named, and the commit as two separate steps.
 - **Never include environment variable values, file contents or internal paths in HTTP responses.** Public guests call this app.
 
+### Screen sizes
+
+- **14 inch MacBook Pro: pages fit without scrolling wherever possible.** That is 1512 x 861 inside the browser, footer included.
+- **iPhone 14 Pro: every page is painless.** That is 393 x 660 inside Safari, with no sideways scrolling and the main action on the first screen.
+- **Apple Studio Display: the page scales up to fill it.** That is 2560 x 1300 inside the browser. Sizes are in rem and the root font size grows with the window.
+- Check all three sizes before calling a layout change done.
+
 ### Pre-commit safety check
 
 Before telling the user to commit, run `/security-review`. Once it says the changes are safe, offer a suggested commit message.
