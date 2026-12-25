@@ -28,7 +28,8 @@
     }
     h1 {
       margin: 0.4rem 0 0.7rem;
-      font-size: clamp(3.8rem, 11vw, 10rem);
+      /* The longest name, 16 letters, fits on one line of a phone. */
+      font-size: clamp(2rem, 10vw, 9rem);
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: -0.05em;
@@ -111,8 +112,8 @@
 </head>
 <body>
   <header>
-    <strong>Your app, ready in</strong>
-    <h1>One click.</h1>
+    <strong>You just launched</strong>
+    <h1 id="app">Your app</h1>
     <p id="lede">Your website is live. Calling your API…</p>
   </header>
 
@@ -132,7 +133,6 @@
       </svg>
       <span id="by">Built by Launchpad</span>
     </a>
-    <span id="countdown">Deleted within 10 minutes</span>
   </footer>
 
   <script>
@@ -229,16 +229,12 @@
         }
         const took = mine?.buildSeconds
         if (took) return void ($('by').textContent = `Built in ${took} seconds by Launchpad`)
-      } catch { /* Keeps the "within 10 minutes" fallback. */ }
+      } catch { /* The page keeps its "within 10 minutes" line. */ }
       if (triesLeft > 0 && !ended) setTimeout(() => loadSandbox(triesLeft - 1), 5000)
     }
 
-    function showCountdown() {
-      if (!expiresAt) return
-      const left = Math.max(0, expiresAt - Date.now())
-      const sec = String(Math.floor((left % 60000) / 1000)).padStart(2, '0')
-      $('countdown').textContent = left > 0 ? `Deleted in ${Math.floor(left / 60000)}:${sec}` : 'Sandbox ended'
-      if (left > 0 || ended) return
+    function endIfExpired() {
+      if (!expiresAt || ended || Date.now() < expiresAt) return
       ended = true
       $('lede').textContent = "That's your 10 minutes. Launchpad is cleaning up."
       for (const key in tiles) {
@@ -248,11 +244,10 @@
       }
     }
 
-    let appName = ''
     function showName(workspace) {
       const name = workspace.replace(/^guest-?/, '')
       if (!name) return
-      appName = name
+      $('app').textContent = name
       document.title = `${name} - Created by Launchpad`
     }
 
@@ -262,7 +257,11 @@
       if (ended) return
       const sec = Math.max(0, Math.floor((Date.now() - clickedAt) / 1000))
       const age = sec < 60 ? `${sec} seconds` : `${Math.floor(sec / 60)}m ${sec % 60}s`
-      $('lede').textContent = clickedAt ? `${age} ago, ${appName || 'this'} didn't exist.` : 'Built, connected and secured by Launchpad.'
+      const left = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000))
+      const time = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`
+      $('lede').textContent = clickedAt && expiresAt
+        ? `${age} ago, this didn't exist. In ${time}, it's gone.`
+        : "Real, live, and gone within 10 minutes."
     }
 
     // Tiles light up one after another, so the page builds itself in front of the guest.
@@ -424,10 +423,11 @@
     for (const [type, name, about] of TILES) {
       tile(type, name, name === 'API' ? 'Starting…' : about, name === 'Website')
     }
+    if (sandbox) showName(sandbox)
     loadUsual()
     loop()
     loadSandbox()
-    setInterval(() => { showCountdown(); if (live) showLive() }, 1000)
+    setInterval(() => { endIfExpired(); if (live) showLive() }, 1000)
   </script>
 </body>
 </html>
