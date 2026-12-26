@@ -56,8 +56,9 @@
 
     #lede { font-size: clamp(1.1rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-wrap: balance; }
 
-    /* One colour and one icon per type of thing. */
-    main { flex: 1; display: flex; flex-wrap: wrap; gap: 3px; }
+    /* One colour and one icon per type of thing.
+       Every tile is one cell of the grid, so they all come out the same size. */
+    main { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 3px; }
     .app { --tile: #8fff00; }
     .cloud { --tile: #10122b; --text: #fff; --line: #8fff00; }
     .security { --tile: #4b22ff; --text: #fff; }
@@ -67,7 +68,6 @@
     .tile {
       position: relative;
       text-decoration: none;
-      flex: 1 1 22%;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -82,11 +82,10 @@
     .name a, .about a { text-underline-offset: 0.15em; }
     /* A product's own logo is a filled shape, unlike the line icons. */
     .icon.logo { fill: currentColor; stroke: none; }
-    /* The build time is the headline, so its tile is two wide with the biggest type.
-       The 3px is the gap it spans, which keeps its edge in line with the rows below. */
-    .tile.speed { flex: 2 1 calc(44% + 3px); --tile: #8fff00; }
+    /* The build time is the headline, so its tile takes four cells and the biggest type.
+       Thirteen tiles then fill a four by four grid with no cell left over. */
+    .tile.speed { grid-area: span 2 / span 2; --tile: #8fff00; }
     .speed .name { font-size: clamp(2rem, 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-    .speed .icon { display: none; }
     .icon { flex: none; width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     /* A store's real round trips, newest on the right, in a strip kept clear under the words. */
     .tile.cloud { padding-bottom: 2.4rem; }
@@ -110,8 +109,9 @@
     /* Narrow tiles have room for the live time only. */
     @media (max-width: 1400px) { .ms small { display: none; } }
     @media (max-width: 700px) {
-      .tile { flex-basis: 40%; padding: 0.5rem 0.4rem 0.5rem 1rem; }
-      .tile.speed { flex-basis: 100%; }
+      main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tile { padding: 0.5rem 0.4rem 0.5rem 1rem; }
+      .tile.speed { grid-row: auto; }
       .tile.cloud { padding-bottom: 1.6rem; }
       .graph { height: 1.3rem; }
       header, footer { padding-block: 0.9rem; }
@@ -179,15 +179,14 @@
     const TILES = [
       ['app', 'Website', 'You are looking at it', 'window'],
       ['app', 'API', 'Running and healthy', 'code'],
-      ['speed', 'Build time', 'From your click to a live app', 'plug'],
+      ['speed', 'Build time', 'From your click to a live app', 'stopwatch'],
       ['platform', 'Service binding', 'Connection details & credentials, auto wired', 'plug'],
       ['platform', 'Cloud choice', 'Public or private', 'cloud'],
-      ['security', 'Service mesh', 'Auto configured', 'shield'],
-      ['security', 'Workload identity', 'No cloud keys stored', 'key'],
       ['cloud', 'Postgres', 'SQL database', 'disk'],
       ['cloud', 'Redis', 'Fast cache', 'disk'],
       ['cloud', 'DynamoDB', 'NoSQL in AWS', 'disk'],
       ['cloud', 'S3', 'Files in AWS', 'disk'],
+      ['security', 'Workload identity', 'No cloud keys stored', 'key'],
       ['platform', 'CNCF', 'Open source, nothing novel', 'grid'],
       ['watch', 'Observability', 'Metrics from minute one', 'chart'],
       ['workflow', 'Durable workflows', 'Try this demo next', 'temporal'],
@@ -204,7 +203,7 @@
       window: 'M3 4h18v16H3zM3 9h18',
       code: 'M8 6l-6 6 6 6M16 6l6 6-6 6',
       disk: 'M4 6a8 3 0 0 0 16 0a8 3 0 0 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
-      shield: 'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6',
+      stopwatch: 'M10 2h4M12 14l3-3M4 14a8 8 0 0 0 16 0a8 8 0 0 0-16 0',
       key: 'M11 12a4 4 0 1 0-8 0a4 4 0 0 0 8 0h10v4M17 12v3',
       chart: 'M3 3v18h18M7 16l4-5 3 3 6-8',
       plug: 'M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5',
