@@ -223,7 +223,6 @@
     const LAUNCHPAD_LIST = 'https://launchpad.mattjarrett.dev/api/guest/workspaces'
     const sandbox = (/^([^.]+)-api\./.exec(new URL(apiAddress).hostname) ?? [])[1]
     let expiresAt = 0
-    let clickedAt = 0
     let ended = false
 
     // Launchpad's usual round trip to each store in ms, keyed by demo-api's store name.
@@ -242,13 +241,11 @@
         const res = await fetch(LAUNCHPAD_LIST, { cache: 'no-store' })
         const mine = (await res.json()).find(w => w.name === `guest-${sandbox}`)
         const t = Date.parse(mine?.expiresAt ?? '')
-        if (!Number.isNaN(t)) expiresAt = t
-        if (mine?.name) showName(mine.name)
-        const clicked = Date.parse(mine?.createdAt ?? '')
-        if (!Number.isNaN(clicked)) {
-          clickedAt = clicked
+        if (!Number.isNaN(t)) {
+          expiresAt = t
           if (live) showLive()
         }
+        if (mine?.name) showName(mine.name)
         const took = mine?.buildSeconds
         if (took) return showSpeed(took)
       } catch { /* The page keeps its "within 10 minutes" line. */ }
@@ -278,12 +275,10 @@
     function showLive() {
       live = true
       if (ended) return
-      const sec = Math.max(0, Math.floor((Date.now() - clickedAt) / 1000))
-      const age = sec < 60 ? `${sec} seconds` : `${Math.floor(sec / 60)}m ${sec % 60}s`
       const left = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000))
       const time = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`
-      $('lede').textContent = clickedAt && expiresAt
-        ? `${age} ago, this didn't exist. In ${time}, it's gone.`
+      $('lede').textContent = expiresAt
+        ? `Real, live, and gone in ${time}.`
         : "Real, live, and gone within 10 minutes."
     }
 
