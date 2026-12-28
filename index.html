@@ -406,10 +406,13 @@
     const height = ms => 37 - (ms / scaleTop) * 34
     function drawGraph(g, now) {
       if (g.usualMs) g.usualLine.setAttribute('d', `M0 ${height(g.usualMs)}H100`)
+      const at = now - GRAPH_LAG_MS
+      // A young graph spans only the readings it has, so it fills the tile within a few seconds.
+      const span = Math.min(GRAPH_MS, Math.max(CALL_EVERY_MS, at - g.readings[0].at))
       let d = ''
       let lastX, lastY
       for (const p of g.readings) {
-        const x = 100 - ((now - GRAPH_LAG_MS - p.at) / GRAPH_MS) * 100
+        const x = 100 - ((at - p.at) / span) * 100
         const y = height(p.ms)
         const mid = (lastX + x) / 2
         d += d ? `C${mid} ${lastY} ${mid} ${y} ${x} ${y}` : `M${x} ${y}`
